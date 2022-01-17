@@ -393,6 +393,165 @@ navigator|页面链接。类似于HTML中的a标签
         }
     </script>
 ```
+## 组件传值
+
+**父组件给子组件传值**
+通过props来接受外界传递到组件内部的值  
+```
+<template>
+    <view>
+        这是一个自定义组件 {{msg}}
+    </view>
+</template>
+
+<script>
+    export default {
+        props: ['msg']
+    }
+</script>
+```
+其他组件在使用login组件的时候传递值
+```
+<template>
+    <view>
+        <test :msg="msg"></test>
+    </view>
+</template>
+<script>
+    export default {
+        data () {
+            return {
+                msg: 'hello'
+            }
+        },
+    }
+</script>
+```
+**子组件给父组件传值**
+通过$emit触发事件进行传递参数
+```
+<template>
+    <view>
+        这是一个自定义组件 {{msg}}
+        <button type="primary" @click="sendMsg">给父组件传值</button>
+    </view>
+</template>
+
+<script>
+    export default {
+        data () {
+            return {
+                status: '打篮球'
+            }
+        },
+        props: {
+            msg: {
+                type: String,
+                value: ''
+            }
+        },
+        methods: {
+            sendMsg () {
+                this.$emit('myEvent',this.status)
+            }
+        }
+    }
+</script>
+```
+**父组件定义自定义事件并接收参数**
+```
+<template>
+    <view>
+        <test :msg="msg" @myEvent="getMsg"></test>
+    </view>
+</template>
+<script>
+    export default {
+        data () {
+            return {
+                msg: 'hello'
+            }
+        },
+        methods: {
+            getMsg (res) {
+                console.log(res)
+            }
+        },
+        
+    }
+</script>
+```
+---
+**.sync  相当于上面的父子组件传值简写 父子双向传值语法糖**
+
+父组件(在传入子组件的数据后.sync  不需要在对子组件的$emit进行接收)
+```
+<template>
+  <div class="content">
+     <btn :btnName.sync='num' ></btn>
+  </div>
+</template>
+```
+子组件($emit传回的不再是函数 而是 update:父组件传过来的变量名称 )
+```
+<script>
+export default {
+  name: 'btn',
+  props: {
+    btnName:{
+        type : [String,Number],
+        required: true
+    }
+  },
+  methods: {
+      changeNum(){
+          this.$emit('update:btnName',888)
+      }
+  },
+}
+</script>
+```
+---
+**$refs及$parent传值**
+
+* 父组件通过$refs获取子组件的数据和方法  
+
+1. 调用子组件的时候调用一个ref
+<v-fgsheader ref="header"></v-fgsheader>
+2. 在父组件中通过
+this.$refs.header.属性
+this.$refs.header.方法
+
+* 子组件通过$parent获取父组件的数据和方法，这种传值方式实际上类似于上边的属性传值中父组件给子组件的传递了子类对象this,只不过Vue官方给封装好了。
+
+`直接在子组件中使用this.$parent.XX，不需要做任何多余操作。`
+
+---
+**通知传值(广播传值)**
+
+1. 新建一个js文件 然后引入vue 实例化vue 最后暴露这个实例
+
+2. 在要广播的地方引入刚才定义的实例
+
+3. 通过 VueEmit.$emit('名称','数据')传播数据
+
+4. 接收收数据的地方通过 $on接收广播的数据
+VueEmit.$on('名称',function(){})  
+
+_兄弟组件C(广播者)_
+```
+sendEmit(){
+      uni.$emit('notifyToNew', '通知');
+ }
+```
+兄弟组件D(接收者)
+```
+onReady(){
+     uni.$on("notifyToNew",(data) => {
+           console.log(data);
+    })
+}
+```
 
 ## uni-app中样式学习
 ## 在uni-app中使用字体图标和开启scss
@@ -497,7 +656,7 @@ uni.navigateBack|关闭当前页面，返回上一页面或多级页面
 
 `<button type="primary" @click="goAbout">跳转到关于页面</button>`
 
-**通过navigateTo方法进行跳转到普通页面**
+* 通过navigateTo方法进行跳转到普通页面
 ```
 goAbout () {
   uni.navigateTo({
@@ -505,13 +664,13 @@ goAbout () {
   })
 }
 ```
-**通过switchTab跳转到tabbar页面**
+* 通过switchTab跳转到tabbar页面
 
 跳转到tabbar页面
 
 `<button type="primary" @click="goMessage">跳转到message页面</button>`
 
-**通过switchTab方法进行跳转**
+* 通过switchTab方法进行跳转
 
 _注意：跳转到 tabBar 页面只能使用 switchTab 跳转_
 
@@ -522,7 +681,7 @@ goMessage () {
   })
 }
 ```
-redirectTo进行跳转
+* 通过redirectTo进行跳转
 
 关闭当前页面，跳转到应用内的某个页面。
 ```
@@ -531,25 +690,27 @@ uni.redirectTo({
 });
 ```
 
-**通过onUnload测试当前组件确实卸载**
+* 通过onUnload测试当前组件确实卸载
 ```
 onUnload () {
   console.log('组件卸载了')
 }
 ```
-导航跳转传递参数
-在导航进行跳转到下一个页面的同时，可以给下一个页面传递相应的参数，接收参数的页面可以通过onLoad生命周期进行接收
+
+**导航跳转传递参数**  
+
+在导航进行跳转到下一个页面的同时，可以给下一个页面传递相应的参数，接收参数的页面可以通过onLoad生命周期进行接收  
 
 传递参数的页面
-
+```
 goAbout () {
   uni.navigateTo({
     url: '/pages/about/about?id=80',
   });
 }
+```
 接收参数的页面
-
-
+```
 <script>
     export default {
         onLoad (options) {
@@ -557,9 +718,8 @@ goAbout () {
         }
     }
 </script>
+```
 
-
-## 组件创建和通讯，及组件的生命周期
 ## uni-app中使用uview库
 ## 在线打包
 ## 热更新：wgt包
