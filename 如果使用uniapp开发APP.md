@@ -59,8 +59,10 @@
 * 组件标签靠近小程序规范 [uniapp基础组件列表](https://uniapp.dcloud.io/component/README)
 ```
 视图容器  
-view  相当于div
-scroll-view 可滚动视图容器，直持上拉、下拉刷新
+view  相当于div  
+
+scroll-view 可滚动视图容器，直持上拉、下拉刷新  
+
 navigator 页面跳转链接。类似于a标签和router-link
 ```
 * 接口能力（JS API）靠近微信小程序规范，但需将前缀 wx 替换为 uni [API地址](https://uniapp.dcloud.io/api/README?id=api-%e5%88%97%e8%a1%a8)
@@ -105,7 +107,7 @@ uni.showLoading	显示加载提示框
 页面生命周期函数执行顺序
 `beforeCreate => onLoad => onShow => created => beforeMount => onReady => mounted`
 ```
-onLoad	监听页面加载，其参数为上个页面传递的数据，参数类型为 Object（用于页面传参），参考示例	
+onLoad	监听页面加载，其参数为上个页面传递的数据，参数类型为 Object（用于页面传参）	
 
 onShow	监听页面显示。页面每次出现在屏幕上都触发，包括从下级页面点返回露出当前页面		
 
@@ -116,7 +118,8 @@ onReady	监听页面初次渲染完成。注意如果渲染速度快，会在页
 ```
 beforeCreate 在实例初始化之后被调用。	
 	
-created	在实例创建完成后被立即调用。		
+created	在实例创建完成后被立即调用。
+		
 beforeMount 在挂载开始之前被调用。	
 	
 mounted	挂载到实例上去之后调用
@@ -124,6 +127,26 @@ mounted	挂载到实例上去之后调用
 * 使用flex布局进行开发 [Flex 布局教程--阮一峰](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
 
 ## 页面外观配置
+**通过pages.json的globalStyle属性进行全局配置**
+可以设置应用的状态栏、导航条、标题、窗口背景色等。[详细文档](https://uniapp.dcloud.io/collocation/pages?id=globalstyle)
+属性|类型|默认值|描述
+--|:--:|--:|--:
+navigationBarBackgroundColor|HexColor|#F7F7F7|导航栏背景颜色（同状态栏背景色）
+navigationBarTextStyle|String|white|导航栏标题颜色及状态栏前景颜色，仅支持 black/white
+navigationBarTitleText|String|	|导航栏标题文字内容
+backgroundColor|HexColor|#ffffff|窗口的背景色
+backgroundTextStyle|String|dark|下拉 loading 的样式，仅支持 dark / light
+enablePullDownRefresh|Boolean|false|是否开启下拉刷新，详见页面生命周期。
+onReachBottomDistance|Number|50|页面上拉触底事件触发时距页面底部距离，单位只支持px，详见页面生命周期
+
+```
+"globalStyle": {
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "广东腾越",
+  "navigationBarBackgroundColor": "#F3F4F6"
+},
+```
+
 ## 数据绑定
 ## uni-app的生命周期
 ## 组件的使用
