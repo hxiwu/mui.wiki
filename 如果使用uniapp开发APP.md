@@ -64,28 +64,64 @@ scroll-view 可滚动视图容器，直持上拉、下拉刷新
 navigator 页面跳转链接。类似于a标签和router-link
 ```
 * 接口能力（JS API）靠近微信小程序规范，但需将前缀 wx 替换为 uni [API地址](https://uniapp.dcloud.io/api/README?id=api-%e5%88%97%e8%a1%a8)
+**部分API：**
 ```
-部分API：
-
 uni.request	发起网络请求
 uni.uploadFile	上传文件
-uni.downloadFile	下载文件
+uni.downloadFile下载文件
 uni.chooseImage	从相册选择图片，或者拍照
-uni.previewImage	预览图片
+uni.previewImage预览图片
 uni.getStorage	获取本地数据缓存
-uni.getStorageSync	获取本地数据缓存
+uni.getStorageSync获取本地数据缓存
 uni.setStorage	设置本地数据缓存
-uni.setStorageSync	设置本地数据缓存
+uni.setStorageSync设置本地数据缓存
 uni.getLocation	获取当前位置
-uni.getSystemInfo	获取系统信息
-uni.getSystemInfoSync	获取系统信息
+uni.getSystemInfo 获取系统信息
+uni.getSystemInfoSync 获取系统信息
 uni.scanCode	扫码
 uni.showToast	显示提示框
 uni.showLoading	显示加载提示框
 ...
 ```
 * 数据绑定及事件处理同 Vue.js 规范，同时补充了App及页面的生命周期
-* 为兼容多端运行，建议使用flex布局进行开发
+**应用生命周期：**
+```
+<script>
+    // 只能在App.vue里监听应用的生命周期
+    export default {
+        onLaunch: function() {
+            console.log('App Launch')
+        },
+        onShow: function() {
+            console.log('App Show')
+        },
+        onHide: function() {
+            console.log('App Hide')
+        }
+    }
+</script>
+```
+**页面生命周期**
+页面生命周期函数执行顺序
+`beforeCreate => onLoad => onShow => created => beforeMount => onReady => mounted`
+```
+onLoad	监听页面加载，其参数为上个页面传递的数据，参数类型为 Object（用于页面传参），参考示例	
+
+onShow	监听页面显示。页面每次出现在屏幕上都触发，包括从下级页面点返回露出当前页面		
+
+onReady	监听页面初次渲染完成。注意如果渲染速度快，会在页面进入动画完成前触发
+...
+```
+**组件生命周期同vue**
+```
+beforeCreate 在实例初始化之后被调用。	
+	
+created	在实例创建完成后被立即调用。		
+beforeMount 在挂载开始之前被调用。	
+	
+mounted	挂载到实例上去之后调用
+```
+* 使用flex布局进行开发 [Flex 布局教程--阮一峰](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
 
 ## 页面外观配置
 ## 数据绑定
