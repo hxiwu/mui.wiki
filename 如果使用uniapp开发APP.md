@@ -12,7 +12,81 @@
 1. 点击运行 -> 运行到浏览器 -> 选择相应浏览器
 2. 点击运行 -> 运行到手机或模拟器 -> 选择调式的手机 `手机需要相接电脑，并安装对应版本基座`
 
-## 目录结构
+## 目录结构  
+`pages.json` 文件用来对 uni-app 进行全局配置，决定页面文件的路径、窗口样式、原生的导航栏、底部的原生tabbar 等  
+
+`manifest.json` 文件是应用的配置文件，用于指定应用的名称、图标、权限等。<font color=red>【真机模拟和打包时用到】</font>  
+
+`App.vue` 是我们的跟组件，所有页面都是在App.vue下进行切换的，是页面入口文件，可以调用应用的生命周期函数。    
+
+`main.js` 是我们的项目入口文件，主要作用是初始化vue实例并使用需要的插件。  
+
+`uni.scss` 文件的用途是为了方便整体控制应用的风格。比如按钮颜色、边框风格，uni.scss文件里预置了一批scss变量预置。  
+
+`unpackage` 就是打包目录，在这里有各个平台的打包文件  
+
+`pages` 所有的页面存放目录  
+
+`static` 静态资源目录，例如图片等  
+
+`components` 组件存放目录  
+
+`uni_modules` 通过HbuilderX安装的插件目录  
+
+
+**为了实现多端兼容，综合考虑编译速度、运行性能等因素，uni-app 约定了如下开发规范：**
+
+* 页面文件遵循 Vue 单文件组件
+```
+<template>
+  <view>
+  </view>
+</template>
+<script>
+  export default {
+    data() {
+      return {
+      }
+    },
+    methods: {
+    }
+  }
+</script>
+<style>
+</style>
+
+```
+* 组件标签靠近小程序规范 [uniapp基础组件列表](https://uniapp.dcloud.io/component/README)
+```
+视图容器  
+view  相当于div
+scroll-view 可滚动视图容器，直持上拉、下拉刷新
+navigator 页面跳转链接。类似于a标签和router-link
+```
+* 接口能力（JS API）靠近微信小程序规范，但需将前缀 wx 替换为 uni [API地址](https://uniapp.dcloud.io/api/README?id=api-%e5%88%97%e8%a1%a8)
+```
+部分API：
+
+uni.request	发起网络请求
+uni.uploadFile	上传文件
+uni.downloadFile	下载文件
+uni.chooseImage	从相册选择图片，或者拍照
+uni.previewImage	预览图片
+uni.getStorage	获取本地数据缓存
+uni.getStorageSync	获取本地数据缓存
+uni.setStorage	设置本地数据缓存
+uni.setStorageSync	设置本地数据缓存
+uni.getLocation	获取当前位置
+uni.getSystemInfo	获取系统信息
+uni.getSystemInfoSync	获取系统信息
+uni.scanCode	扫码
+uni.showToast	显示提示框
+uni.showLoading	显示加载提示框
+...
+```
+* 数据绑定及事件处理同 Vue.js 规范，同时补充了App及页面的生命周期
+* 为兼容多端运行，建议使用flex布局进行开发
+
 ## 页面外观配置
 ## 数据绑定
 ## uni-app的生命周期
