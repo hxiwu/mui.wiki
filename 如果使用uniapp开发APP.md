@@ -7,8 +7,7 @@
 ## 新建项目
 * 点击HbuilderX菜单栏文件>项目>新建
 * 选择uni-app,填写项目名称，项目创建的目录
-运行项目
-### 项目运行  
+* 项目运行  
 1. 点击运行 -> 运行到浏览器 -> 选择相应浏览器
 2. 点击运行 -> 运行到手机或模拟器 -> 选择调式的手机 `手机需要相接电脑，并安装对应版本基座`
 
@@ -253,7 +252,148 @@ mounted	挂载到实例上去之后调用
 ```
 ## 网络请求
 
-## 组件的使用
+在uni中可以调用uni.request方法进行请求网络请求  [详细文档](https://uniapp.dcloud.io/api/request/request)
+
+**data 数据说明**
+
+最终发送给服务器的数据是 String 类型，如果传入的 data 不是 String 类型，会被转换成 String。转换规则如下：
+
+* 对于 GET 方法，会将数据转换为 query string。例如 { name: 'name', age: 18 } 转换后的结果是 name=name&age=18。  
+  
+* 对于 POST 方法且 header['content-type'] 为 application/json 的数据，会进行 JSON 序列化。  
+
+* 对于 POST 方法且 header['content-type'] 为 application/x-www-form-urlencoded 的数据，会将数据转换为 query string。  
+
+
+**发送get请求**  
+```
+<template>
+    <view>
+        <button @click="sendGet">发送请求</button>
+    </view>
+</template>
+<script>
+    export default {
+        methods: {
+            sendGet () {
+                uni.request({
+                    url: 'http://localhost:8082/api/getlunbo',
+                    success(res) {
+                        console.log(res)
+                    }
+                })
+            }
+        }
+    }
+</script>
+```
+**Tips**  
+* 请求的 header 中 content-type 默认为 application/json。
+* 避免在 header 中使用中文，或者使用 encodeURIComponent 进行编码，否则在百度小程序报错。（来自：快狗打车前端团队）
+* 网络请求的 超时时间 可以统一在 manifest.json 中配置 networkTimeout。
+* H5 端本地调试需注意跨域问题
+...
+
+## 组件
+`注：按照vue单文件组件规范，每个vue文件的根节点必须为 <template>，且这个 <template> 下只能且必须有一个根 <view> 组件`
+* 基础组件  
+
+基础组件在uni-app框架中已经内置，无需将内置组件的文件导入项目，也无需注册内置组件，随时可以直接使用，比如<view>组件。  
+
+除了基础组件，都称为扩展组件。扩展组件需要将组件导入项目中才可以使用。  
+
+uni-app为开发者提供了一系列基础组件，类似HTML里的基础标签元素。  
+
+但uni-app的组件与HTML不同，而是与小程序相同，可更好的满足手机端的使用习惯。  
+
+虽然不推荐使用HTML标签，但实际上如果开发者写了div等标签，在编译到非H5平台时也会被编译器转换为view标签，类似的还有span转text、a转navigator等，包括css里的元素选择器也会转。但为了管理方便、策略统一，新写代码时仍然建议使用view等组件。  
+
+开发者可以通过组合这些基础组件进行快速开发。在需要复用的情况下可封装成扩展组件。  
+ ```
+<picker mode="date" :value="date" start="2015-09-01" end="2020-09-01" @change="bindDateChange">
+  <view class="picker">
+    当前选择: {{date}}
+  </view>
+</picker>
+```
+组件名|说明
+--|--
+view|视图容器，类似于HTML中的div
+icon|图标
+text|文字
+rich-text|富文本显示组件
+progress|进度条
+button|按钮
+checkbox|多项选择器
+editor|富文本输入框
+form|表单
+input|输入框
+label|标签
+picker|弹出式列表选择器
+picker-view|窗体内嵌式列表选择器
+radio|单项选择器
+slider|滑动选择器
+switch|开关选择器
+textarea|多行文本输入框
+navigator|页面链接。类似于HTML中的a标签
+等等|
+
+* 扩展组件  
+扩展组件符合uni-app的easycom组件规范，则可以免注册，直接使用。比如uni-ui扩展组件就符合easycom组件规范。  
+
+如果组件不符合easycom规范，则需要在代码里手动import和注册组件，然后才能使用。  
+
+**easycom组件规范**
+
+传统vue组件，需要安装、引用、注册，三个步骤后才能使用组件。easycom将其精简为一步。  
+
+只要组件安装在项目的components目录下或uni_modules目录下，并符合components/组件名称/组件名称.vue目录结构。就可以不用引用、注册，直接在页面中使用。  
+
+比如前述举例的uni-rate组件，它导入到uni-app项目后，存放在了目录/components/uni-rate/uni-rate.vue  
+
+同时它的组件名称也叫uni-rate，所以这样的组件，不用在script里注册和引用。 如下：  
+```
+<template>
+        <view>
+            <uni-rate></uni-rate><!-- 这里会显示一个五角星，并且点击后会自动亮星 -->
+        </view>
+    </template>
+<script>
+    // 这里不用import引入，也不需要在components内注册uni-list组件。template里就可以直接用
+    export default {
+        data() {
+            return {
+
+            }
+        }
+    }
+</script>
+```
+不管components目录下安装了多少组件，easycom打包后会自动剔除没有使用的组件，对组件库的使用尤为友好。  
+
+***
+
+
+**如果不使用easycom，手动引用和注册vue组件，则需要分3步写如下代码：**
+
+1. import导入组件
+2. components里注册组件
+3. template中使用组件
+
+```
+<template>
+        <view>
+            <uni-rate text="1"></uni-rate><!-- 3.使用组件 -->
+        </view>
+    </template>
+    <script>
+        import uniRate from '@/components/uni-rate/uni-rate.vue';//1.导入组件
+        export default {
+            components:{uniRate }//2.注册组件
+        }
+    </script>
+```
+
 ## uni-app中样式学习
 ## 在uni-app中使用字体图标和开启scss
 ## 条件注释跨端兼容
