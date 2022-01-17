@@ -86,7 +86,130 @@ uni.showLoading	显示加载提示框
 ...
 ```
 * 数据绑定及事件处理同 Vue.js 规范，同时补充了App及页面的生命周期
+
+* 使用flex布局进行开发 [Flex 布局教程--阮一峰](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
+
+## 页面外观配置
+**通过pages.json的globalStyle属性进行全局配置**
+可以设置应用的状态栏、导航条、标题、窗口背景色等。[详细文档](https://uniapp.dcloud.io/collocation/pages?id=globalstyle)
+属性|类型|默认值|描述
+--|:--:|--:|--:
+navigationBarBackgroundColor|HexColor|#F7F7F7|导航栏背景颜色（同状态栏背景色）
+navigationBarTextStyle|String|white|导航栏标题颜色及状态栏前景颜色，仅支持 black/white
+navigationBarTitleText|String|	|导航栏标题文字内容
+backgroundColor|HexColor|#ffffff|窗口的背景色
+backgroundTextStyle|String|dark|下拉 loading 的样式，仅支持 dark / light
+enablePullDownRefresh|Boolean|false|是否开启下拉刷新，详见页面生命周期。
+onReachBottomDistance|Number|50|页面上拉触底事件触发时距页面底部距离，单位只支持px，详见页面生命周期
+
+```
+"globalStyle": {
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "广东腾越",
+  "navigationBarBackgroundColor": "#F3F4F6"
+},
+```
+**pages数组数组中第一项表示应用启动页
+```
+"pages": [
+        {
+    	"path": "pages/sys/login/index",
+    	"style": {
+    		"navigationBarTitleText": "登录"
+    	}
+    },
+    {
+    	"path": "pages/sys/home/index",
+    	"style": {
+    		"navigationBarTitleText": "工作台"
+    	}
+    },
+]
+```
+通过style修改页面的标题和导航栏背景色，并且设置h5下拉刷新的特有样式  
+```
+"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+        {
+            "path":"pages/message/message",
+            "style": {
+                "navigationBarBackgroundColor": "#007AFF",
+                "navigationBarTextStyle": "white",
+                "enablePullDownRefresh": true,
+                "disableScroll": true,
+                "h5": {
+                    "pullToRefresh": {
+                        "color": "#007AFF"
+                    }
+                }
+            }
+        }
+    ]
+```
+** 配置tabbar
+多 tab 应用，可以通过 tabBar 配置项指定 tab 栏的表现，以及 tab 切换时显示的对应页。   
+```
+"tabBar": {
+		"color": "#909399",
+		"selectedColor": "#303133",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "white",
+		"list": [{
+				"pagePath": "pages/sys/msg/index",
+				"iconPath": "static/jeesite/tabbar/msg_1.png",
+				"selectedIconPath": "static/jeesite/tabbar/msg_2.png",
+				"text": "消息"
+			},
+			{
+				"pagePath": "pages/sys/home/index",
+				"iconPath": "static/jeesite/tabbar/home_1.png",
+				"selectedIconPath": "static/jeesite/tabbar/home_2.png",
+				"text": "工作台"
+			},
+			{
+				"pagePath": "pages/sys/user/index",
+				"iconPath": "static/jeesite/tabbar/my_1.png",
+				"selectedIconPath": "static/jeesite/tabbar/my_2.png",
+				"text": "我的"
+			}
+		]
+	}
+```
+## 数据绑定
+
+在页面中需要定义数据，和vue一样，直接在data中定义数据即可
+```
+export default {
+  data () {
+    return {
+      msg: 'hello-uni'
+    }
+  }
+}
+```
+* 利用插值表达式渲染基本数据  
+`<view>{{msg}}</view>`  
+
+* 在插值表达式中使用三元运算  
+`<view>{{ flag ? '我是真的':'我是假的' }}</view>`  
+
+* 基本运算  
+`<view>{{1+1}}</view>`  
+
+**v-for的使用**  
+记得绑定key值  
+
+`<view v-for="(item,i) in arr" :key="i">名字：{{item.name}}---年龄：{{item.age}}</view>`  
+
+## uni-app的生命周期
 **应用生命周期：**
+uni-app 支持如下应用生命周期函数：  
+函数名|说明
+--|--:
+onLaunch|当uni-app 初始化完成时触发（全局只触发一次）
+onShow|当 uni-app 启动，或从后台进入前台显示
+onHide|当 uni-app 从前台进入后台
+onError|当 uni-app 报错时触发
+
 ```
 <script>
     // 只能在App.vue里监听应用的生命周期
@@ -111,7 +234,11 @@ onLoad	监听页面加载，其参数为上个页面传递的数据，参数类�
 
 onShow	监听页面显示。页面每次出现在屏幕上都触发，包括从下级页面点返回露出当前页面		
 
-onReady	监听页面初次渲染完成。注意如果渲染速度快，会在页面进入动画完成前触发
+onReady	监听页面初次渲染完成。注意如果渲染速度快，会在页面进入动画完成前触发  
+
+onHide	监听页面隐藏		
+
+onUnload监听页面卸载
 ...
 ```
 **组件生命周期同vue**
@@ -124,36 +251,63 @@ beforeMount 在挂载开始之前被调用。
 	
 mounted	挂载到实例上去之后调用
 ```
-* 使用flex布局进行开发 [Flex 布局教程--阮一峰](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
+## 网络请求
 
-## 页面外观配置
-**通过pages.json的globalStyle属性进行全局配置**
-可以设置应用的状态栏、导航条、标题、窗口背景色等。[详细文档](https://uniapp.dcloud.io/collocation/pages?id=globalstyle)
-属性|类型|默认值|描述
---|:--:|--:|--:
-navigationBarBackgroundColor|HexColor|#F7F7F7|导航栏背景颜色（同状态栏背景色）
-navigationBarTextStyle|String|white|导航栏标题颜色及状态栏前景颜色，仅支持 black/white
-navigationBarTitleText|String|	|导航栏标题文字内容
-backgroundColor|HexColor|#ffffff|窗口的背景色
-backgroundTextStyle|String|dark|下拉 loading 的样式，仅支持 dark / light
-enablePullDownRefresh|Boolean|false|是否开启下拉刷新，详见页面生命周期。
-onReachBottomDistance|Number|50|页面上拉触底事件触发时距页面底部距离，单位只支持px，详见页面生命周期
-
-```
-"globalStyle": {
-  "navigationBarTextStyle": "black",
-  "navigationBarTitleText": "广东腾越",
-  "navigationBarBackgroundColor": "#F3F4F6"
-},
-```
-
-## 数据绑定
-## uni-app的生命周期
 ## 组件的使用
 ## uni-app中样式学习
 ## 在uni-app中使用字体图标和开启scss
 ## 条件注释跨端兼容
 ## uni中的事件
+**事件绑定**  
+在uni中事件绑定和vue中是一样的，通过v-on进行事件的绑定，也可以简写为@  
+
+`<button @click="tapHandle">点我啊</button>`  
+
+事件函数定义在methods中
+```
+methods: {
+  tapHandle () {
+    console.log('真的点我了')
+  }
+}
+```
+**事件传参**  
+默认如果没有传递参数，事件函数第一个形参为事件对象  
+``
+// template
+<button @click="tapHandle">点我啊</button>
+// script
+methods: {
+  tapHandle (e) {
+    console.log(e)
+  }
+}
+``
+
+如果给事件函数传递参数了，则对应的事件函数形参接收的则是传递过来的数据  
+```
+// template
+<button @click="tapHandle(1)">点我啊</button>
+// script
+methods: {
+  tapHandle (num) {
+    console.log(num)
+  }
+}
+```
+
+如果获取事件对象也想传递参数  
+```
+// template
+<button @click="tapHandle(1,$event)">点我啊</button>
+// script
+methods: {
+  tapHandle (num,e) {
+    console.log(num,e)
+  }
+}
+```
+
 ## 导航跳转
 ## 组件创建和通讯，及组件的生命周期
 ## uni-app中使用uview库
