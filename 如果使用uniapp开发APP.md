@@ -553,7 +553,7 @@ onReady(){
 }
 ```
 
-## uni-app中样式学习
+## uni-app中样式
 
 * rpx 即响应式px，一种根据屏幕宽度自适应的动态单位。以750宽的屏幕为基准，750rpx恰好为屏幕宽度。屏幕变宽，rpx 实际显示效果会等比放大。
 
@@ -576,37 +576,6 @@ onReady(){
 3. 可以使用“&”符号来拼接选择器，“&”相当于父选择器占位符，如下解析为：   .top_block_word
 
 4. 在scss中使用@mixin定义方法，用@include调用单个页面引用scss文件：@import './style/mixin.scss';
-
-## 在uni-app中使用阿里矢量图标
-
-1. 查询查要的图标，选择添加至项目【如果没有项目则新建】
-2. 添加好所有图标后，进入项目，把图标下载到本地
-3. 在本地项目common目录下新建icon目录
-4. 把下载的iconfont.css、iconfont.woff2复制到这个目录
-5. 修改iconfont.css
-```
-@font-face {
-  font-family: "fjzc"; /* Project id 2921658 */
-  src: url('iconfont.woff2?t=1642406695637') format('woff2'),
-       url('iconfont.woff?t=1642406695637') format('woff'),
-       url('iconfont.ttf?t=1642406695637') format('truetype');
-}
-
-把url改为实际目录：
-
-@font-face {
-  font-family: "fjzc"; /* Project id 2921658 */
-  src: url('common/icon/iconfont.woff2?t=1642406695637') format('woff2');
-}
-```
-6. 在app.vue中增加引入iconfont.css
-```
-<style lang="scss">
-  @import './common/icon/iconfont.css';
-</style>
-```
-7. 使用
-`<u-icon size="40" name="search" color="#2979ff" />`
 
 ## 条件注释跨端兼容
 
@@ -850,6 +819,36 @@ goAbout () {
     }
 </script>
 ```
+## 在uni-app中使用阿里矢量图标
+
+1. 查询查要的图标，选择添加至项目【如果没有项目则新建】
+2. 添加好所有图标后，进入项目，把图标下载到本地
+3. 在本地项目common目录下新建icon目录
+4. 把下载的iconfont.css、iconfont.woff2复制到这个目录
+5. 修改iconfont.css
+```
+@font-face {
+  font-family: "fjzc"; /* Project id 2921658 */
+  src: url('iconfont.woff2?t=1642406695637') format('woff2'),
+       url('iconfont.woff?t=1642406695637') format('woff'),
+       url('iconfont.ttf?t=1642406695637') format('truetype');
+}
+
+把url改为实际目录：
+
+@font-face {
+  font-family: "fjzc"; /* Project id 2921658 */
+  src: url('common/icon/iconfont.woff2?t=1642406695637') format('woff2');
+}
+```
+6. 在app.vue中增加引入iconfont.css
+```
+<style lang="scss">
+  @import './common/icon/iconfont.css';
+</style>
+```
+7. 使用
+`<u-icon size="40" name="search" color="#2979ff" />`
 
 ## uni-app中使用uview库
 ## 在线打包
