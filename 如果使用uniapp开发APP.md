@@ -554,8 +554,139 @@ onReady(){
 ```
 
 ## uni-app中样式学习
-## 在uni-app中使用字体图标和开启scss
+
+* rpx 即响应式px，一种根据屏幕宽度自适应的动态单位。以750宽的屏幕为基准，750rpx恰好为屏幕宽度。屏幕变宽，rpx 实际显示效果会等比放大。
+
+* 使用@import语句可以导入外联样式表，@import后跟需要导入的外联样式表的相对路径，用;表示语句结束
+
+* 支持基本常用的选择器class、id、element等
+
+* 在 uni-app 中不能使用 * 选择器。
+
+* page 相当于 body 节点
+
+* 定义在 App.vue 中的样式为全局样式，作用于每一个页面。在 pages 目录下 的 vue 文件中定义的样式为局部样式，只作用在对应的页面，并会覆盖 App.vue 中相同的选择器。
+
+* 如何使用scss或者less
+`使用方法：在vue文件下的style标签添加lang="scss"属性即可`
+1. 可以直接使用scss文件那边对应的变量值，比如单位大小、颜色，单位大小可以使用运算符进行基本运算。
+
+2. 使用scss后，对于同一个父元素下的元素，可以直接在该父元素选择器下，以层级嵌套来使用。
+
+3. 可以使用“&”符号来拼接选择器，“&”相当于父选择器占位符，如下解析为：   .top_block_word
+
+4. 在scss中使用@mixin定义方法，用@include调用单个页面引用scss文件：@import './style/mixin.scss';
+
+## 在uni-app中使用阿里矢量图标
+
+1. 查询查要的图标，选择添加至项目【如果没有项目则新建】
+2. 添加好所有图标后，进入项目，把图标下载到本地
+3. 在本地项目common目录下新建icon目录
+4. 把下载的iconfont.css、iconfont.woff2复制到这个目录
+5. 修改iconfont.css
+```
+@font-face {
+  font-family: "fjzc"; /* Project id 2921658 */
+  src: url('iconfont.woff2?t=1642406695637') format('woff2'),
+       url('iconfont.woff?t=1642406695637') format('woff'),
+       url('iconfont.ttf?t=1642406695637') format('truetype');
+}
+
+把url改为实际目录：
+
+@font-face {
+  font-family: "fjzc"; /* Project id 2921658 */
+  src: url('common/icon/iconfont.woff2?t=1642406695637') format('woff2');
+}
+```
+6. 在app.vue中增加引入iconfont.css
+```
+<style lang="scss">
+  @import './common/icon/iconfont.css';
+</style>
+```
+7. 使用
+`<u-icon size="40" name="search" color="#2979ff" />`
+
 ## 条件注释跨端兼容
+
+条件编译是用特殊的注释作为标记，在编译时根据这些特殊的注释，将注释里面的代码编译到不同平台。  
+
+**写法：以 #ifdef 加平台标识 开头，以 #endif 结尾。 ** 
+
+* #ifdef：if defined 仅在某平台存在
+* #ifndef：if not defined 除了某平台均存在  
+
+条件编译写法及说明
+
+* #ifdef APP-PLUS需条件编译的代码#endif|仅出现在 App 平台下的代码  
+* #ifndef H5需条件编译的代码#endif|除了 H5 平台，其它平台均存在的代码  
+* #ifdef H5 || MP-WEIXIN需条件编译的代码#endif在 H5 平台或微信小程序平台存在的代码（这里只有||，不可能出现&&，因为没有交集）
+
+平台标识  
+
+值|平台|参考文档
+--|--|--
+APP-PLUS|5+App|HTML5+ 规范
+H5|H5	
+MP-WEIXIN|微信小程序|微信小程序
+MP-ALIPAY|支付宝小程序|支付宝小程序
+MP-BAIDU|百度小程序|百度小程序
+MP-TOUTIAO|头条小程序|头条小程序
+MP-QQ|QQ小程序|（目前仅cli版支持）
+MP|微信小程序/支付宝小程序/百度小程序/头条小程序/QQ小程序	
+
+**组件的条件注释**
+代码演示
+```
+<!-- #ifdef H5 -->
+<view>
+  h5页面会显示
+</view>
+<!-- #endif -->
+<!-- #ifdef MP-WEIXIN -->
+<view>
+  微信小程序会显示
+</view>
+<!-- #endif -->
+<!-- #ifdef APP-PLUS -->
+<view>
+  app会显示
+</view>
+<!-- #endif -->
+```
+**api的条件注释**
+代码演示
+```
+onLoad () {
+  //#ifdef MP-WEIXIN
+  console.log('微信小程序')
+  //#endif
+  //#ifdef H5
+  console.log('h5页面')
+  //#endif
+}
+```
+**样式的条件注释**
+
+代码演示
+```
+
+/* #ifdef H5 */
+view{
+  height: 100px;
+  line-height: 100px;
+  background: red;
+}
+/* #endif */
+/* #ifdef MP-WEIXIN */
+view{
+  height: 100px;
+  line-height: 100px;
+  background: green;
+}
+/* #endif */
+```
 ## uni中的事件
 **事件绑定**  
 在uni中事件绑定和vue中是一样的，通过v-on进行事件的绑定，也可以简写为@  
