@@ -819,7 +819,7 @@ goAbout () {
     }
 </script>
 ```
-## 在uni-app中使用阿里矢量图标
+## uni-app中使用阿里矢量图标
 
 1. 查询查要的图标，选择添加至项目【如果没有项目则新建】
 2. 添加好所有图标后，进入项目，把图标下载到本地
@@ -851,5 +851,51 @@ goAbout () {
 `<u-icon size="40" name="search" color="#2979ff" />`
 
 ## uni-app中使用uview库
+
+通过HbuilderX在uni-app插件市场通过uni_modules的形式进行安装，此安装方式可以方便您后续在uni_modules对uView进行一键升级。  
+安装完成后会在根目录生成目录uni_modules，及uni_modules/uView
+
+**配置**
+
+1. 引入uView主JS库
+在项目根目录中的main.js中，引入并使用uView的JS库，注意这两行要放在import Vue之后。
+```
+// main.js
+import uView from '@/uni_modules/uview-ui'
+Vue.use(uView)
+```
+2. 在引入uView的全局SCSS主题文件
+在项目根目录的uni.scss中引入此文件。
+```
+/* uni.scss */
+@import '@/uni_modules/uview-ui/theme.scss';
+```
+3. 引入uView基础样式
+**注意！**
+在App.vue中首行的位置引入，注意给style标签加入lang="scss"属性
+```
+<style lang="scss">
+	/* 注意要写在第一行，同时给style标签加入lang="scss"属性 */
+	@import "@/uni_modules/uview-ui/index.scss";
+</style>
+```
+4. 配置easycom组件模式  
+
+此配置需要在项目根目录的pages.json中进行。
+```
+// pages.json
+{
+	// 如果您是通过uni_modules形式引入uView，可以忽略此配置
+	"easycom": {
+		"^u-(.*)": "@/uni_modules/uview-ui/components/u-$1/u-$1.vue"
+	},
+	
+	// 此为本身已有的内容
+	"pages": [
+		// ......
+	]
+}
+```
+
 ## 在线打包
-## 热更新：wgt包
+## 热更新
