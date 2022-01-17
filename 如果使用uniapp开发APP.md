@@ -1,8 +1,17 @@
-Welcome to the mui wiki!
+# uniapp基础
+## 环境搭建
 
-```
-const data = res.data
-data.map(i => {
-return i
-})
-```
+## 目录结构
+## 页面外观配置
+## 数据绑定
+## uni-app的生命周期
+## 组件的使用
+## uni-app中样式学习
+## 在uni-app中使用字体图标和开启scss
+## 条件注释跨端兼容
+## uni中的事件
+## 导航跳转
+## 组件创建和通讯，及组件的生命周期
+## uni-app中使用uview库
+## 在线打包
+## 热更新：wgt包
