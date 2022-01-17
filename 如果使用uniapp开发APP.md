@@ -108,7 +108,7 @@ onReachBottomDistance|Number|50|页面上拉触底事件触发时距页面底部
   "navigationBarBackgroundColor": "#F3F4F6"
 },
 ```
-**pages数组数组中第一项表示应用启动页
+**pages数组数组中第一项表示应用启动页**
 ```
 "pages": [
         {
@@ -144,7 +144,7 @@ onReachBottomDistance|Number|50|页面上拉触底事件触发时距页面底部
         }
     ]
 ```
-** 配置tabbar
+** 配置tabbar**
 多 tab 应用，可以通过 tabBar 配置项指定 tab 栏的表现，以及 tab 切换时显示的对应页。   
 ```
 "tabBar": {
@@ -449,6 +449,116 @@ methods: {
 ```
 
 ## 导航跳转
+
+**利用navigator标签进行跳转**
+navigator详细文档：[详细文档](https://uniapp.dcloud.io/component/navigator)  
+open-type 有效值
+值|说明
+--|--
+navigate|对应 uni.navigateTo 的功能	
+redirect|对应 uni.redirectTo 的功能	
+switchTab|对应 uni.switchTab 的功能	
+reLaunch|对应 uni.reLaunch 的功能
+navigateBack|对应 uni.navigateBack 的功能
+
+示例：
+```
+<template>
+    <view>
+        <view class="page-body">
+            <view class="btn-area">
+                <navigator url="navigate/navigate?title=navigate" hover-class="navigator-hover">
+                    <button type="default">跳转到新页面</button>
+                </navigator>
+                <navigator url="redirect/redirect?title=redirect" open-type="redirect" hover-class="other-navigator-hover">
+                    <button type="default">在当前页打开</button>
+                </navigator>
+                <navigator url="/pages/tabBar/extUI/extUI" open-type="switchTab" hover-class="other-navigator-hover">
+                    <button type="default">跳转tab页面</button>
+                </navigator>
+            </view>
+        </view>
+    </view>
+</template>
+```
+---
+**通过API方式跳转**
+API|说明
+--|--
+uni.navigateTo|保留当前页面，跳转到应用内的某个页面，使用uni.navigateBack可以返回到原页面
+uni.redirectTo|关闭当前页面，跳转到应用内的某个页面
+uni.reLaunch|关闭所有页面，打开到应用内的某个页面
+uni.switchTab|跳转到 tabBar 页面，并关闭其他所有非 tabBar 页面
+uni.navigateBack|关闭当前页面，返回上一页面或多级页面
+
+**利用navigateTo进行导航跳转**
+
+保留当前页面，跳转到应用内的某个页面，使用uni.navigateBack可以返回到原页面。
+
+`<button type="primary" @click="goAbout">跳转到关于页面</button>`
+
+**通过navigateTo方法进行跳转到普通页面**
+```
+goAbout () {
+  uni.navigateTo({
+    url: '/pages/about/about',
+  })
+}
+```
+**通过switchTab跳转到tabbar页面**
+
+跳转到tabbar页面
+
+`<button type="primary" @click="goMessage">跳转到message页面</button>`
+
+**通过switchTab方法进行跳转**
+
+_注意：跳转到 tabBar 页面只能使用 switchTab 跳转_
+
+```
+goMessage () {
+  uni.switchTab({
+    url: '/pages/message/message'
+  })
+}
+```
+redirectTo进行跳转
+
+关闭当前页面，跳转到应用内的某个页面。
+```
+uni.redirectTo({
+  url: 'test?id=1'
+});
+```
+
+**通过onUnload测试当前组件确实卸载**
+```
+onUnload () {
+  console.log('组件卸载了')
+}
+```
+导航跳转传递参数
+在导航进行跳转到下一个页面的同时，可以给下一个页面传递相应的参数，接收参数的页面可以通过onLoad生命周期进行接收
+
+传递参数的页面
+
+goAbout () {
+  uni.navigateTo({
+    url: '/pages/about/about?id=80',
+  });
+}
+接收参数的页面
+
+
+<script>
+    export default {
+        onLoad (options) {
+            console.log(options)
+        }
+    }
+</script>
+
+
 ## 组件创建和通讯，及组件的生命周期
 ## uni-app中使用uview库
 ## 在线打包
