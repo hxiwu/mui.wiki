@@ -157,19 +157,10 @@ if (color in colorObj) {
 }
 
 // bad
-function condition(fruit) {
-  if (fruit == 'apple' || fruit == 'banana') {
-    console.log(fruit);
-  }
-}
+if(x === 'abc' || x === 'def' || x === 'ghi' || x === 'jkl'){}
 
 // good
-function condition(fruit){
-  const allFruit = ['apple','banana'];
-  if(allFruit.includes(fruit)){
-    console.log(fruit)
-  }
-}
+if(['abc', 'def', 'ghi', 'jkl'].includes(x)){}
 ```
 * 函数参数默认值
 ```
@@ -184,4 +175,87 @@ function( items = {} ) {
 }
 
 ```
+* 连接字符串``
+```
+// bad
+const str = 'world';
+const newStr = 'hello' + str;
 
+// good
+const str = 'world';
+const newStr = `hello ${str}`;
+```
+* 使用对象方法的简写
+```
+// bad
+// bad
+const obj = {
+  val: 1,
+  fn: function() {
+  return obj.val + 1;
+  }
+}
+
+// good
+const obj = {
+  val: 1,
+  fn(){
+    return obj.val++;
+  }
+}
+
+```
+* 连接数组
+```
+// bad
+const arr = arr1.concat(arr2);
+
+// good
+const arr = [...arr1, ...arr2];
+```
+* null/undefined/’'检查
+```
+// bad
+if(data !== null || data !== undefined || data !== ''){
+  let arr = data;
+}
+
+// good
+let arr = data || '';
+```
+* 空对象{}检查
+```
+// bad
+const data = {};
+if(JSON.stringify(data) == "{}"){}
+
+// good
+const data = {};
+if(Object.keys(data).length){}
+```
+* 函数隐式返回
+```
+// bad
+function fn(a) {
+  return Math.PI * a;
+}
+
+// good
+const fn = a => (
+  Math.PI * a
+)
+```
+* 非布尔值类型转化成布尔值类型
+```
+// bad
+Boolean(data)
+
+// good
+!!data
+```
+* 删除对象某个属性
+```
+let {_internal, tooBig, ...cleanObject} = {el1: '1', _internal:"secret", tooBig:{}, el2: '2', el3: '3'};
+ 
+console.log(cleanObject);
+```
