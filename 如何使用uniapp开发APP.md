@@ -73,9 +73,9 @@ uni.downloadFile下载文件
 uni.chooseImage	从相册选择图片，或者拍照
 uni.previewImage预览图片
 uni.getStorage	获取本地数据缓存
-uni.getStorageSync获取本地数据缓存
+uni.getStorageSync获取本地数据缓存, 同步 类似localStorage.setItem(key,value)
 uni.setStorage	设置本地数据缓存
-uni.setStorageSync设置本地数据缓存
+uni.setStorageSync设置本地数据缓存   localStorage.getItem(key)
 uni.getLocation	获取当前位置
 uni.getSystemInfo 获取系统信息
 uni.getSystemInfoSync 获取系统信息
@@ -86,7 +86,7 @@ uni.showLoading	显示加载提示框
 ```
 * 数据绑定及事件处理同 Vue.js 规范，同时补充了App及页面的生命周期
 
-* 使用flex布局进行开发 [Flex 布局教程--阮一峰](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
+* 使用flex布局进行开发 [Flex 布局教程](http://www.ruanyifeng.com/blog/2015/07/flex-grammar.html?^%$)
 
 ## 页面外观配置
 **通过pages.json的globalStyle属性进行全局配置**
@@ -213,13 +213,13 @@ onError|当 uni-app 报错时触发
 <script>
     // 只能在App.vue里监听应用的生命周期
     export default {
-        onLaunch: function() {
+        onLaunch() {
             console.log('App Launch')
         },
-        onShow: function() {
+        onShow() {
             console.log('App Show')
         },
-        onHide: function() {
+        onHide() {
             console.log('App Hide')
         }
     }
@@ -244,11 +244,11 @@ onUnload监听页面卸载
 ```
 beforeCreate 在实例初始化之后被调用。	
 	
-created	在实例创建完成后被立即调用。
+created	在实例创建完成后被立即调用【在模板渲染成html前】。
 		
 beforeMount 在挂载开始之前被调用。	
 	
-mounted	挂载到实例上去之后调用
+mounted	挂载到实例上去之后调用【在模板渲染成html后】
 ```
 ## 网络请求
 
@@ -278,6 +278,9 @@ mounted	挂载到实例上去之后调用
             sendGet () {
                 uni.request({
                     url: 'http://localhost:8082/api/getlunbo',
+                    data: {
+                      text: 'uni.request'
+                    },
                     success(res) {
                         console.log(res)
                     }
@@ -300,7 +303,7 @@ mounted	挂载到实例上去之后调用
 
 基础组件在uni-app框架中已经内置，无需将内置组件的文件导入项目，也无需注册内置组件，随时可以直接使用，比如<view>组件。  
 
-除了基础组件，都称为扩展组件。扩展组件需要将组件导入项目中才可以使用。  
+除了**基础组件**，都称为**扩展组件**。扩展组件需要将组件导入项目中才可以使用。  
 
 uni-app为开发者提供了一系列基础组件，类似HTML里的基础标签元素。  
 
@@ -556,6 +559,8 @@ onReady(){
 ## uni-app中样式
 
 * rpx 即响应式px，一种根据屏幕宽度自适应的动态单位。以750宽的屏幕为基准，750rpx恰好为屏幕宽度。屏幕变宽，rpx 实际显示效果会等比放大。
+
+设计稿 1px / 设计稿基准宽度 = 框架样式 1rpx / 750rpx
 
 * 使用@import语句可以导入外联样式表，@import后跟需要导入的外联样式表的相对路径，用;表示语句结束
 
