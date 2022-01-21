@@ -903,6 +903,15 @@ Vue.use(uView)
 	]
 }
 ```
+使用
+```
+<u-grid class="grid u-m-t-20" :col="4" :border="true">
+  <u-grid-item v-for="(child, index2) in menu.childList" :key="child.menuCode" @click="navTo(child.url)">
+    <u-icon class="grid-icon" :name="child.menuIcon != '' ? child.menuIcon : 'order'" :size="60" :custom-prefix="child.prefix" />
+    <view class="grid-text">{{child.menuName}}</view>
+  </u-grid-item>
+</u-grid>
+```
 
 ## 在线打包
 ## 热更新
